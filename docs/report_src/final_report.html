@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>M.R.M. Ramzi - 521426916 - EEI6320 Mini Project Report</title>
+<style>
+  /* The page border is a fixed box that Chrome repeats on every printed page; the page number sits just below it. */
+  @page {
+    size: A4;
+    margin: 12mm 12mm 15mm 12mm;
+    @bottom-center { content: counter(page); font: 10pt Calibri, Arial, sans-serif; vertical-align: top; padding-top: 3mm; }
+  }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; line-height: 1.27; color: #000; margin: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; }
+  .frame { position: fixed; top: 0; left: 0; right: 0; bottom: 0; border: 0.75pt solid #000; }
+  .page-break { break-before: page; }
+
+  /* layout table: thead/tfoot repeat on every page and give space inside the border */
+  table.layout { width: 100%; border-collapse: collapse; margin: 0; font-size: inherit; line-height: inherit; break-inside: auto; }
+  table.layout > thead > tr > td, table.layout > tfoot > tr > td { border: none; padding: 0; }
+  table.layout > thead .space { height: 9mm; }
+  table.layout > tfoot .space { height: 8mm; }
+  table.layout > tbody > tr > td.content { border: none; padding: 0 10mm; }
+
+  /* cover */
+  .cover { text-align: center; height: 268mm; position: relative; padding: 0 10mm; box-sizing: border-box; }
+  .cover img { width: 44mm; margin-top: 24mm; }
+  .cover .uni { font-size: 20pt; font-weight: bold; margin: 12mm 0 3mm; }
+  .cover .dept { font-size: 18pt; font-weight: bold; margin-bottom: 4mm; }
+  .cover .degree { font-size: 15pt; font-weight: bold; margin-bottom: 4mm; }
+  .cover .course { font-size: 15pt; font-weight: bold; line-height: 1.25; }
+  .cover .mini { font-size: 16pt; font-weight: bold; margin-top: 13mm; }
+  .cover .title { font-size: 13pt; font-style: italic; margin-top: 3mm; }
+  .cover .details { position: absolute; right: 12mm; bottom: 12mm; text-align: right; font-size: 12pt; line-height: 1.45; }
+
+  /* contents */
+  .toc h1 { font-size: 18pt; margin: 0 0 4mm; }
+  .toc .row { display: flex; align-items: baseline; margin: 0 0 2.6mm; font-size: 12pt; }
+  .toc .row .t { white-space: nowrap; }
+  .toc .row .dots { flex: 1; border-bottom: 1.2pt dotted #000; margin: 0 3pt; transform: translateY(-3pt); }
+  .toc .row.main .t { font-weight: bold; }
+  .toc .row.sub { padding-left: 6mm; }
+
+  /* body */
+  h1 { font-size: 16pt; font-weight: bold; margin: 0 0 2mm; break-after: avoid; }
+  h1.space { margin-top: 5mm; }
+  h2 { font-size: 13pt; font-weight: bold; margin: 3mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2.2mm; text-align: justify; }
+  ul { margin: 0 0 2.2mm; padding-left: 8mm; }
+  li { margin-bottom: 0.8mm; text-align: justify; }
+  .formula { margin: 0 0 2.2mm 6mm; text-align: left; }
+  .mono { font-family: Consolas, "Courier New", monospace; font-size: 10pt; white-space: nowrap; }
+  table.t { width: 100%; border-collapse: collapse; margin: 1.5mm 0 0; font-size: 10.5pt; line-height: 1.2; break-inside: avoid; }
+  table.t th { background: #dbe5f1; font-weight: bold; text-align: left; padding: 1.5mm 2mm; border: 0.6pt solid #9aaac0; }
+  table.t td { padding: 1.3mm 2mm; border: 0.6pt solid #9aaac0; vertical-align: top; text-align: left; }
+  table.t .c { text-align: center; }
+  .caption { text-align: center; font-style: italic; font-size: 10pt; color: #44546a; margin: 1mm 0 3mm; }
+  figure { margin: 2mm 0 0; break-inside: avoid; }
+  figure img { display: block; margin: 0 auto; }
+  .shot { width: 100%; height: 80mm; overflow: hidden; border: 0.6pt solid #c4ccd8; }
+  .shot img { width: 100%; }
+</style>
+</head>
+<body>
+<div class="frame"></div>
+
+<!-- ======================= COVER ======================= -->
+<div class="cover">
+  <img src="ousl_logo.png" alt="The Open University of Sri Lanka">
+  <div class="uni">The Open University of Sri Lanka</div>
+  <div class="dept">Department of Electrical and Computer Engineering</div>
+  <div class="degree">Bachelor of Software Engineering Honours</div>
+  <div class="course">EEI6320/EES6320 – Intelligent Systems and Agent<br>Technology</div>
+  <div class="mini">Mini Project</div>
+  <div class="title">Project 4 – Intelligent Traffic Management and Coordination System</div>
+  <div class="details">
+    Registration No: 521426916<br>
+    S No: S92066916<br>
+    Name: M.R.M. Ramzi<br>
+    Due Date: 20-12-2026<br>
+    Submission Date: 20-12-2026
+  </div>
+</div>
+
+<table class="layout page-break">
+<thead><tr><td><div class="space"></div></td></tr></thead>
+<tfoot><tr><td><div class="space"></div></td></tr></tfoot>
+<tbody><tr><td class="content">
+
+<!-- ======================= CONTENTS ======================= -->
+<div class="toc">
+  <h1>Table of Contents</h1>
+  <div class="row main"><span class="t">1. Problem Addressed</span><span class="dots"></span><span>{{P1}}</span></div>
+  <div class="row main"><span class="t">2. My Approach</span><span class="dots"></span><span>{{P2}}</span></div>
+  <div class="row sub"><span class="t">2.1 Three agents</span><span class="dots"></span><span>{{P21}}</span></div>
+  <div class="row sub"><span class="t">2.2 How the agents make decisions</span><span class="dots"></span><span>{{P22}}</span></div>
+  <div class="row main"><span class="t">3. Implementation</span><span class="dots"></span><span>{{P3}}</span></div>
+  <div class="row main"><span class="t">4. Testing and Results</span><span class="dots"></span><span>{{P4}}</span></div>
+  <div class="row main"><span class="t">5. Conclusion</span><span class="dots"></span><span>{{P5}}</span></div>
+</div>
+
+<!-- ======================= 1 ======================= -->
+<div class="page-break">
+<h1>1. Problem Addressed</h1>
+<p>Project 4 – Intelligent Traffic Management and Coordination System</p>
+<p>Traffic congestion is a major problem in our cities. Most junctions still use <b>fixed-time signals</b>: every road
+gets the same green time in every cycle, whatever the number of vehicles waiting. Because of this, there are three main
+problems:</p>
+<ul>
+  <li>When traffic is uneven (a peak in one direction or a busy side road), long queues build on the busy roads while
+  green time is wasted on roads that are almost empty.</li>
+  <li>When a vehicle breaks down or a lane is blocked, the road clears more slowly, but the signal timing does not
+  change.</li>
+  <li>Junctions that are close together affect each other. A long green at one junction can send more vehicles onto the
+  short road to the next junction than it can hold, so the queue spills back and blocks the first junction too.</li>
+</ul>
+<p>In this project I built a prototype Intelligent Traffic Management and Coordination System. It uses three agents that
+work together to <b>monitor</b> traffic at <b>two interconnected intersections</b> (A and B), <b>analyse</b> congestion
+and <b>agree on new signal timings</b> at the end of every signal cycle. It runs on a simulated road network on an
+ordinary laptop, and it is compared with fixed-time signals on exactly the same traffic.</p>
+
+<h1 class="space">2. My Approach</h1>
+<h2>2.1 Three agents</h2>
+<p>I divided the work into three agents built on <b>SPADE</b> (Smart Python Agent Development Environment), a
+FIPA-compliant agent platform. Each agent has its own job and its own address on a local XMPP server. The agents never
+call each other directly. They only send <b>FIPA-ACL</b> messages: INFORM, PROPOSE, ACCEPT-PROPOSAL, REJECT-PROPOSAL and
+REQUEST. Each message carries a conversation id for the junction and cycle (for example <span class="mono">A-t63</span>),
+so every decision can be followed from start to end. Figure 1 shows the design and Table 1 shows the job of each
+agent.</p>
+<figure>
+  <img src="fig_architecture.svg" alt="System design" style="width:100%">
+  <div class="caption">Figure 1 – System design (architecture)</div>
+</figure>
+
+<table class="t">
+  <tr><th style="width:19%">Agent</th><th style="width:42%">Job</th><th>Intelligent part</th></tr>
+  <tr><td><b>Agent 1 – Traffic Monitoring</b></td><td>Watches the roads. At the end of every cycle it collects queues,
+  waiting times, arrivals, incidents and how full the link roads are, and sends them to Agent 2. Applies the agreed plan
+  to the signals.</td><td>Reads plain-English incident reports with Google Gemini and turns them into a checked,
+  structured incident (keyword parser if Gemini is not available).</td></tr>
+  <tr><td><b>Agent 2 – Congestion Analysis</b></td><td>Judges how bad the traffic is on every approach and checks every
+  plan that Agent 3 proposes.</td><td>Scores congestion with rules, predicts demand, detects spill-back risk, accepts or
+  rejects proposals.</td></tr>
+  <tr><td><b>Agent 3 – Signal Control</b></td><td>Plans the signal timing (green time for north–south and east–west)
+  and asks Agent 1 to apply it.</td><td>Shares the green time by predicted demand within safe limits. Changes its plan
+  when Agent 2 rejects it.</td></tr>
+</table>
+<div class="caption">Table 1 – The three agents</div>
+
+<h2>2.2 How the agents make decisions</h2>
+<p><b>(a) Congestion level (reasoning).</b> Agent 2 gives every approach a score using simple rules:</p>
+<p class="formula">score = 2 × queue + average wait in queue (s) ÷ 5 + 10 × incident (1 if a lane is blocked)</p>
+<p>Levels: Low (below 10), Moderate (below 20), High (below 40), otherwise Severe. These levels also colour the queues
+on the dashboard map.</p>
+<p><b>(b) Prediction.</b> Agent 2 remembers the arrivals of the last three cycles and uses their average as the arrival
+rate. It then works out the green time each approach will need in the next cycle:</p>
+<p class="formula">need = queue + vehicles already on the link + rate × cycle length<br>
+required green = need ÷ 0.5 vehicles/s (0.25 with an incident)</p>
+<p>A phase needs the larger value of its two approaches. Counting the vehicles already travelling from the other
+junction is how A and B are coordinated. If a link road is 80% full (16 of 20 vehicles) or more, Agent 2 reports a
+spill-back risk.</p>
+<p><b>(c) Choosing the plan (planning and decision making).</b> Agent 3 adds the two phase demands, keeps the total
+between 36 s and 86 s, and shares it between north–south and east–west in proportion to their demand. Each green is kept
+between 10 s and 50 s and the cycle between 40 s and 90 s (cycle = NS + EW + 4 s all-red).</p>
+<p><b>(d) Negotiation.</b> Agent 2 checks every proposal with two rules:</p>
+<ul>
+  <li><b>Severe rule:</b> a phase that serves a Severe approach must get at least 20 s of green.</li>
+  <li><b>Spill-back rule:</b> the phase that feeds the link road must not get more green than the link can take. If both
+  rules apply to the same phase, this rule wins, because sending cars into a full link would block the first junction
+  as well.</li>
+</ul>
+<p>If a rule is broken, Agent 2 sends REJECT-PROPOSAL with a limit (for example “EW ≤ 10 s”). Agent 3 changes only that
+phase and proposes again. There are at most two rounds; without agreement the current plan is kept (a safe default).
+Figure 2 shows a real negotiation taken from the system's message log.</p>
+<figure>
+  <img src="fig_sequence.svg" alt="Negotiation" style="width:92%">
+  <div class="caption">Figure 2 – A real negotiation at junction A (peak hour, t = 390 s)</div>
+</figure>
+<p><b>(e) Adaptation and incident reports.</b> In adaptive mode the plan changes at every cycle as the traffic changes.
+An operator can type an incident in plain English. Agent 1 sends it to Gemini
+(<span class="mono">gemini-3.5-flash-lite</span>), which must answer in a fixed JSON format (junction, approach, lanes
+blocked, severity, summary), and the answer is checked again with Pydantic. If Gemini fails (10 s time limit, two
+attempts), a keyword parser is used instead. A blocked lane halves the flow of that road and adds 10 to its score, so
+the next plan gives it more green. Gemini only reads the text; every signal decision is made by the agents' rules.</p>
+
+<!-- ======================= 3 ======================= -->
+<h1 class="space">3. Implementation</h1>
+<p>I implemented the backend in <b>Python 3.13</b>, with <b>SPADE 4.3</b> for the agents, <b>FastAPI</b> for the REST
+API and <b>SQLite</b> to store every run, incident and agent message. The road network is my own simulator (one step =
+one second) with random arrivals from a seed, so the same seed always gives the same traffic. The dashboard uses
+<b>Next.js</b>, TypeScript, Tailwind CSS and Recharts. I chose SPADE because it is a real agent platform: the three
+agents run separately and can only work together through messages. Table 2 shows the main files. The full code is in
+the separate Appendix file.</p>
+<table class="t">
+  <tr><th style="width:44%">File (in backend/app/)</th><th>What it contains</th></tr>
+  <tr><td>agents/monitoring_agent.py</td><td>Agent 1 – traffic state, incidents, applying the plan</td></tr>
+  <tr><td>agents/congestion_agent.py</td><td>Agent 2 – congestion analysis, checking proposals</td></tr>
+  <tr><td>agents/signal_agent.py</td><td>Agent 3 – proposing and changing signal plans</td></tr>
+  <tr><td>agents/logic.py</td><td>Rules: score, prediction, green split, the two checks</td></tr>
+  <tr><td>agents/incident_analysis.py</td><td>Gemini, Pydantic check and keyword fallback</td></tr>
+  <tr><td>agents/base.py, agents/platform.py</td><td>FIPA-ACL helper; starts XMPP server and agents</td></tr>
+  <tr><td>simulation/simulator.py, scenarios.py</td><td>Junctions, link roads, signals; 4 scenarios</td></tr>
+  <tr><td>main.py, api/, services/runtime.py, db.py</td><td>REST API, live run, comparison, SQLite</td></tr>
+  <tr><td>frontend/ (Next.js dashboard)</td><td>Road map, charts, controls, incidents, messages</td></tr>
+</table>
+<div class="caption">Table 2 – Main program files</div>
+<figure>
+  <div class="shot"><img src="../screenshots/dashboard_top.png" alt="Dashboard"></div>
+  <div class="caption">Figure 3 – The dashboard: a peak-hour adaptive run with an incident at junction B read by Gemini</div>
+</figure>
+
+<!-- ======================= 4 ======================= -->
+<h1 class="space">4. Testing and Results</h1>
+<p>I tested the system with four scenarios (Normal, Peak hour, Uneven side road and Incident) and with incident reports
+typed into the dashboard. Some of the results are in Table 3; they are taken from the runs and agent messages stored in
+the database. I also wrote <b>71 automatic tests</b> with Pytest (simulator 18, agent rules 18, real SPADE agents 9,
+incidents and Gemini 19, API 7) and all of them pass.</p>
+<table class="t">
+  <tr><th style="width:19%">Test</th><th style="width:35%">Situation</th><th>Result</th></tr>
+  <tr><td><b>Fixed</b></td><td>Normal traffic, fixed-time signals</td><td>Plan stays NS 30 s / EW 30 s (cycle 64 s)</td></tr>
+  <tr><td><b>Peak (t = 63 s)</b></td><td>Peak hour, first decision of the agents</td><td>A: NS 12 s / EW 38 s (cycle 54 s). B: EW needs 62 s, above the 50 s limit → NS 10 s / EW 50 s</td></tr>
+  <tr><td><b>Peak (t = 390 s)</b></td><td>EW 49 s at A would overfill the road to B (19/20 vehicles)</td><td>Rejected (EW ≤ 10 s) → NS 26 s / EW 10 s (cycle 40 s) accepted</td></tr>
+  <tr><td><b>Incident</b></td><td>One lane blocked on A west from the start</td><td>Score 18.8; need 13 vehicles ÷ 0.25 = 52 s → NS 16 s / EW 50 s (cycle 70 s)</td></tr>
+  <tr><td><b>Gemini</b></td><td>“A bus has stopped coming into the first junction from the west”</td><td>Read as junction A, west, 1 lane, Medium. Next plan at A: NS 19 s / EW 50 s</td></tr>
+  <tr><td><b>Fallback</b></td><td>Gemini not available (simulated errors)</td><td>Keyword parser used; the dashboard shows the source</td></tr>
+  <tr><td><b>Same seed</b></td><td>Peak hour, adaptive, seed 42, run twice for 150 s</td><td>Same both times: average wait 14.3 s, max queue 32, 99 vehicles through</td></tr>
+</table>
+<div class="caption">Table 3 – Demo results</div>
+
+<p>I also compared my system with normal fixed-time signals (30 s / 30 s). Each scenario was run for 30 simulated
+minutes with seed 42, so both controllers saw exactly the same cars. The results are in Table 4.</p>
+<table class="t">
+  <tr><th style="width:20%">Scenario</th><th class="c">Average wait (s)<br>fixed → adaptive</th><th class="c">Change</th><th class="c">Max queue<br>fixed → adaptive</th><th class="c">Vehicles through<br>fixed → adaptive</th></tr>
+  <tr><td>Normal</td><td class="c">14.76 → 12.97</td><td class="c">−12.1%</td><td class="c">31 → 29</td><td class="c">1376 → 1375</td></tr>
+  <tr><td>Peak hour</td><td class="c">129.68 → 21.48</td><td class="c">−83.4%</td><td class="c">329 → 60</td><td class="c">1222 → 1487</td></tr>
+  <tr><td>Uneven side road</td><td class="c">37.64 → 17.50</td><td class="c">−53.5%</td><td class="c">64 → 36</td><td class="c">1274 → 1307</td></tr>
+  <tr><td>Incident</td><td class="c">84.51 → 40.90</td><td class="c">−51.6%</td><td class="c">170 → 77</td><td class="c">1224 → 1322</td></tr>
+</table>
+<div class="caption">Table 4 – Comparison with fixed-time signals (30 minutes, seed 42)</div>
+<p>The agents reduced the average wait in every scenario. In normal traffic the gain is small, because the fixed plan
+already suits it. In peak hour the fixed plan let the queue keep growing, while the agents kept it under control and
+moved 22% more vehicles. In that run Agent 2 rejected 15 proposals with the spill-back rule, and every negotiation
+still ended in agreement.</p>
+
+<!-- ======================= 5 ======================= -->
+<h1 class="space">5. Conclusion</h1>
+<p>The three agents work together through FIPA-ACL messages to monitor two interconnected intersections, analyse
+congestion and change the signal timings at every cycle. The system shows reasoning (congestion rules), prediction
+(average of recent arrivals), planning and decision making (sharing the green time), negotiation (propose, reject and
+revise), adaptation (a new plan every cycle) and language understanding (incident reports with Gemini). It worked much
+better than fixed-time signals, especially in peak hour and with an incident. The main limits are that the road model
+is simple (no turning traffic, one lane per approach, fixed travel time between junctions), an incident has the same
+effect whatever its severity, the rule values were chosen by me, and all agents run on one computer. In the future, the
+system could cover more junctions with one group of agents each, add turning traffic, learn the timing rules from real
+data (for example with reinforcement learning) and use real counts from road sensors or cameras.</p>
+</div>
+
+</td></tr></tbody>
+</table>
+
+</body>
+</html>

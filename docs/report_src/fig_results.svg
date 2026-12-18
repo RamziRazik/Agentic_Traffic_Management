@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" font-family="Arial, Helvetica, sans-serif">
+<rect x="46" y="6" width="10" height="10" rx="2" fill="#f47230"/><text x="61" y="15" font-size="11" fill="#191919">Fixed-time (30 s / 30 s)</text><rect x="216" y="6" width="10" height="10" rx="2" fill="#257de0"/><text x="231" y="15" font-size="11" fill="#191919">Adaptive (three cooperating agents)</text>
+<line x1="46" x2="690" y1="205.0" y2="205.0" stroke="#e6e6e6" stroke-width="1"/><text x="40" y="209.0" font-size="10" fill="#666666" text-anchor="end">0</text>
+<line x1="46" x2="690" y1="180.6" y2="180.6" stroke="#e6e6e6" stroke-width="1"/><text x="40" y="184.6" font-size="10" fill="#666666" text-anchor="end">20</text>
+<line x1="46" x2="690" y1="156.1" y2="156.1" stroke="#e6e6e6" stroke-width="1"/><text x="40" y="160.1" font-size="10" fill="#666666" text-anchor="end">40</text>
+<line x1="46" x2="690" y1="131.7" y2="131.7" stroke="#e6e6e6" stroke-width="1"/><text x="40" y="135.7" font-size="10" fill="#666666" text-anchor="end">60</text>
+<line x1="46" x2="690" y1="107.3" y2="107.3" stroke="#e6e6e6" stroke-width="1"/><text x="40" y="111.3" font-size="10" fill="#666666" text-anchor="end">80</text>
+<line x1="46" x2="690" y1="82.9" y2="82.9" stroke="#e6e6e6" stroke-width="1"/><text x="40" y="86.9" font-size="10" fill="#666666" text-anchor="end">100</text>
+<line x1="46" x2="690" y1="58.4" y2="58.4" stroke="#e6e6e6" stroke-width="1"/><text x="40" y="62.4" font-size="10" fill="#666666" text-anchor="end">120</text>
+<line x1="46" x2="690" y1="34.0" y2="34.0" stroke="#e6e6e6" stroke-width="1"/><text x="40" y="38.0" font-size="10" fill="#666666" text-anchor="end">140</text>
+<text x="12" y="119.5" font-size="10" fill="#666666" text-anchor="middle" transform="rotate(-90 12 119.5)">average wait per vehicle (s)</text>
+<path d="M79.5,205 V189.97171428571428 Q79.5,186.97171428571428 82.5,186.97171428571428 H122.5 Q125.5,186.97171428571428 125.5,189.97171428571428 V205 Z" fill="#f47230"/>
+<text x="102.5" y="183.0" font-size="10" fill="#191919" text-anchor="middle">14.76</text>
+<path d="M127.5,205 V192.15807142857142 Q127.5,189.15807142857142 130.5,189.15807142857142 H170.5 Q173.5,189.15807142857142 173.5,192.15807142857142 V205 Z" fill="#257de0"/>
+<text x="150.5" y="185.2" font-size="10" fill="#191919" text-anchor="middle">12.97</text>
+<text x="126.5" y="221" font-size="11" fill="#191919" text-anchor="middle">Normal</text><text x="126.5" y="235" font-size="10.5" fill="#191919" font-weight="bold" text-anchor="middle">−12%</text>
+<path d="M240.5,205 V49.60514285714282 Q240.5,46.60514285714282 243.5,46.60514285714282 H283.5 Q286.5,46.60514285714282 286.5,49.60514285714282 V205 Z" fill="#f47230"/>
+<text x="263.5" y="42.6" font-size="10" fill="#191919" text-anchor="middle">129.68</text>
+<path d="M288.5,205 V181.7637142857143 Q288.5,178.7637142857143 291.5,178.7637142857143 H331.5 Q334.5,178.7637142857143 334.5,181.7637142857143 V205 Z" fill="#257de0"/>
+<text x="311.5" y="174.8" font-size="10" fill="#191919" text-anchor="middle">21.48</text>
+<text x="287.5" y="221" font-size="11" fill="#191919" text-anchor="middle">Peak hour</text><text x="287.5" y="235" font-size="10.5" fill="#191919" font-weight="bold" text-anchor="middle">−83%</text>
+<path d="M401.5,205 V162.02542857142856 Q401.5,159.02542857142856 404.5,159.02542857142856 H444.5 Q447.5,159.02542857142856 447.5,162.02542857142856 V205 Z" fill="#f47230"/>
+<text x="424.5" y="155.0" font-size="10" fill="#191919" text-anchor="middle">37.64</text>
+<path d="M449.5,205 V186.625 Q449.5,183.625 452.5,183.625 H492.5 Q495.5,183.625 495.5,186.625 V205 Z" fill="#257de0"/>
+<text x="472.5" y="179.6" font-size="10" fill="#191919" text-anchor="middle">17.5</text>
+<text x="448.5" y="221" font-size="11" fill="#191919" text-anchor="middle">Uneven side road</text><text x="448.5" y="235" font-size="10.5" fill="#191919" font-weight="bold" text-anchor="middle">−54%</text>
+<path d="M562.5,205 V104.77707142857142 Q562.5,101.77707142857142 565.5,101.77707142857142 H605.5 Q608.5,101.77707142857142 608.5,104.77707142857142 V205 Z" fill="#f47230"/>
+<text x="585.5" y="97.8" font-size="10" fill="#191919" text-anchor="middle">84.51</text>
+<path d="M610.5,205 V158.04357142857143 Q610.5,155.04357142857143 613.5,155.04357142857143 H653.5 Q656.5,155.04357142857143 656.5,158.04357142857143 V205 Z" fill="#257de0"/>
+<text x="633.5" y="151.0" font-size="10" fill="#191919" text-anchor="middle">40.9</text>
+<text x="609.5" y="221" font-size="11" fill="#191919" text-anchor="middle">Incident (lane blocked)</text><text x="609.5" y="235" font-size="10.5" fill="#191919" font-weight="bold" text-anchor="middle">−52%</text>
+<line x1="46" x2="690" y1="205" y2="205" stroke="#999" stroke-width="1"/>
+</svg>

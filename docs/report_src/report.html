@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intelligent Traffic Management and Coordination System - Mini Project Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 16mm 17mm 16mm;
+    @bottom-left { content: "EEI6320/EES6320 Mini Project · {{REG_NO}} · {{NAME}}"; font: 7.5pt Arial, Helvetica, sans-serif; color: #6b7a90; border-top: 0.5pt solid #dfe5ee; padding-top: 4pt; vertical-align: top; }
+    @bottom-right { content: "Page " counter(page); font: 7.5pt Arial, Helvetica, sans-serif; color: #6b7a90; border-top: 0.5pt solid #dfe5ee; padding-top: 4pt; vertical-align: top; }
+  }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; color: #26323f; line-height: 1.38; margin: 0; }
+  h1 { font-size: 17pt; color: #1b3350; line-height: 1.2; margin: 0 0 3pt; }
+  h2 { break-after: avoid; page-break-after: avoid; font-size: 12pt; color: #1b3350; margin: 10pt 0 4pt; border-bottom: 0.8pt solid #d5dde8; padding-bottom: 2pt; }
+  h3 { break-after: avoid; page-break-after: avoid; font-size: 9.3pt; color: #1b3350; margin: 6pt 0 2pt; }
+  p { margin: 0 0 4.5pt; text-align: justify; }
+  table { width: 100%; border-collapse: collapse; margin: 3pt 0 5pt; font-size: 8.2pt; }
+  th { background: #1b3350; color: #fff; text-align: left; padding: 3.5pt 6pt; font-weight: bold; }
+  td { padding: 3.2pt 6pt; border: 0.5pt solid #d5dde8; vertical-align: top; }
+  tr:nth-child(even) td { background: #f3f6fa; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  ul { margin: 0 0 4.5pt; padding-left: 13pt; }
+  li { margin-bottom: 2pt; }
+  code { font-family: Consolas, monospace; font-size: 8pt; background: #eef2f7; padding: 0 2pt; }
+  .cover { border: 1pt solid #1b3350; border-left: 5pt solid #1b3350; padding: 8pt 11pt; margin-bottom: 8pt; }
+  .cover .course { color: #4a5a70; font-size: 9pt; margin-bottom: 6pt; }
+  .cover table { width: auto; margin: 0; font-size: 9pt; }
+  .cover td { border: none; padding: 1pt 14pt 1pt 0; background: none !important; }
+  .fill { background: #fff3b0 !important; font-weight: bold; }
+  figure { margin: 5pt 0 7pt; page-break-inside: avoid; }
+  figure img { width: 100%; display: block; }
+  figcaption { font-size: 8pt; color: #4a5a70; margin-top: 3pt; text-align: center; }
+  .formula { background: #f3f6fa; border-left: 2.5pt solid #4b78a8; padding: 4pt 8pt; margin: 3pt 0 5pt; font-size: 8.6pt; }
+  .shot { width: 86%; height: 72mm; margin: 0 auto; overflow: hidden; border: 0.6pt solid #d5dde8; }
+  .keep { page-break-inside: avoid; }
+  .two { display: flex; gap: 10pt; }
+  .two > div { flex: 1; }
+  .appendix { page-break-before: always; }
+  pre.small { font-size: 6.6pt; line-height: 1.25; overflow-wrap: anywhere; }
+  pre { font-family: Consolas, monospace; font-size: 7.4pt; background: #f6f8fb; border: 0.5pt solid #d5dde8; padding: 5pt 7pt; white-space: pre-wrap; margin: 3pt 0 6pt; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Intelligent Traffic Management and Coordination System</h1>
+  <div class="course">EEI6320/EES6320 – Intelligent Systems and Agent Technology · Mini Project (Project 4) · The Open University of Sri Lanka</div>
+  <table>
+    <tr><td>Name</td><td class="fill">{{NAME}}</td><td>Registration number</td><td class="fill">{{REG_NO}}</td></tr>
+    <tr><td>Submitted</td><td>20 December 2026</td><td>Code</td><td>Appendix C (separate file) and the source folder</td></tr>
+  </table>
+</div>
+
+<h2>1. Problem Addressed</h2>
+<p>Most urban junctions run <b>fixed-time signals</b>: each road gets the same green time in every cycle, whatever the
+number of vehicles waiting. When traffic is uneven (a peak in one direction, a busy side road, a broken-down vehicle),
+the busy roads build long queues while green time is wasted on empty ones. Junctions close to each other make this
+worse: a long green at one junction can push more vehicles onto the short road to the next junction than it can hold,
+so the queue spills back and blocks the first junction too.</p>
+<p>The aim of this project is a prototype <b>Intelligent Traffic Management and Coordination System</b> in which
+<b>three cooperating software agents</b> monitor traffic at <b>two interconnected intersections</b>, analyse congestion
+and agree on <b>dynamic signal timings</b> every signal cycle. The system runs on a simulated road network on an
+ordinary laptop, so no sensors, cameras or paid services are needed. Its success is measured against fixed-time
+control on exactly the same traffic.</p>
+
+<h2>2. Approach</h2>
+<h3>2.1 Why a multi-agent system</h3>
+<p>Traffic control splits naturally into separate responsibilities: sensing the roads, judging how bad the congestion
+is, and deciding the signal plan. Giving each responsibility to an autonomous agent keeps each one simple and makes the
+decision process visible: the agents must <b>communicate</b> what they know and <b>negotiate</b> until the plan meets
+the safety rules of the analysis agent. The agents are built on <b>SPADE</b> (Smart Python Agent Development
+Environment), a FIPA-compliant multi-agent platform. Each agent has its own identity on a local <b>XMPP</b> server
+(pyjabber) and its behaviours exchange <b>FIPA-ACL</b> messages (<code>inform</code>, <code>propose</code>,
+<code>accept-proposal</code>, <code>reject-proposal</code>, <code>request</code>) that carry a message type and a
+conversation id per junction and cycle.</p>
+
+<h3>2.2 The three agents</h3>
+<table>
+  <thead><tr><th style="width:17%">Agent</th><th style="width:28%">Perceives / receives</th><th style="width:30%">Reasons and decides</th><th>Acts / sends</th></tr></thead>
+  <tr><td><b>1. Traffic Monitoring</b></td><td>Simulator state at the end of each signal cycle (queues, waiting times, arrivals, incidents, link occupancy); free-text incident reports</td><td>Turns raw observations into a structured traffic state; reads incident reports with Gemini (keyword parser as fallback)</td><td><code>inform TRAFFIC_STATE</code> to Agent 2; marks incidents on the road; applies the agreed plan to the signals; <code>inform PLAN_APPLIED</code></td></tr>
+  <tr><td><b>2. Congestion Analysis</b></td><td>TRAFFIC_STATE; timing proposals from Agent 3</td><td>Congestion score and level per approach, demand prediction from its memory of recent cycles, spill-back risk; checks every proposal against two rules</td><td><code>inform CONGESTION_REPORT</code>; <code>accept-proposal</code> or <code>reject-proposal</code> with a constraint</td></tr>
+  <tr><td><b>3. Signal Control</b></td><td>CONGESTION_REPORT; accept / reject answers</td><td>Plans the green split between the north-south and east-west phases; revises the plan to meet a constraint</td><td><code>propose TIMING_PROPOSAL</code>; <code>request SIGNAL_PLAN</code> to Agent 1</td></tr>
+</table>
+
+<h3>2.3 Intelligent capabilities shown</h3>
+<ul>
+  <li><b>Reasoning:</b> rule-based congestion assessment (score → Low / Moderate / High / Severe) and two safety rules (Severe approaches must not be starved; the road to the next junction must not overflow).</li>
+  <li><b>Prediction:</b> Agent 2 keeps a moving average of arrivals over the last three cycles and adds the platoon already travelling from the other junction, so the plan serves the traffic that will arrive, not only the current queue.</li>
+  <li><b>Planning and decision-making:</b> Agent 3 converts predicted demand into a green split within safe limits (green 10–50 s, cycle 40–90 s).</li>
+  <li><b>Negotiation and cooperation:</b> propose → accept / reject with a constraint → revised proposal, at most two rounds, with a safe default (keep the current plan) if no agreement is reached. Agents at junction A take account of junction B through the shared link, which coordinates the two junctions.</li>
+  <li><b>Adaptation and language understanding:</b> timings change every cycle as traffic changes; Agent 1 uses Google Gemini (approved by the lecturer) to turn a plain-English incident report into a validated structured incident.</li>
+</ul>
+
+<h2>3. Design and Diagrams</h2>
+<figure>
+  <img src="fig_architecture.svg" alt="System architecture">
+  <figcaption>Figure 1. System architecture. The dashboard talks only to the FastAPI backend; in adaptive mode the backend runs the simulator with the three SPADE agents deciding at every cycle end.</figcaption>
+</figure>
+<p>The <b>simulator</b> is the agents' environment. At every cycle end it pauses while Agent 1 perceives the junction and
+the agents negotiate; the agreed plan is applied from the next cycle. This keeps every run reproducible (same seed →
+same result). Figure 2 shows a real conversation recorded by the system during a peak-hour run: Agent 2 rejected the
+first proposal because 49 s of east-west green would overflow the road to junction B, and the revised plan was
+accepted.</p>
+<figure>
+  <img src="fig_sequence.svg" alt="Agent negotiation sequence">
+  <figcaption>Figure 2. One decision at junction A (peak hour, t = 390 s), taken from the stored message log of the system.</figcaption>
+</figure>
+
+<h2>4. Implementation Details</h2>
+<table>
+  <thead><tr><th style="width:24%">Part</th><th>Technology and main points</th></tr></thead>
+  <tr><td>Agents</td><td>Python 3.13, SPADE 4.3; each agent has <code>CyclicBehaviour</code>s with message <code>Template</code>s on performative and message type (e.g. Agent 2: Analyse, ReviewProposal); local pyjabber XMPP server started by the backend</td></tr>
+  <tr><td>Environment</td><td>Own discrete-time simulator (1 s steps): junctions A (west) and B (east), four approaches each, links A→B and B→A (10 s travel time, 20 vehicles capacity); seeded random arrivals; 0.5 vehicles/s discharge on green, halved by an incident; two phases with 2 s all-red</td></tr>
+  <tr><td>Scenarios</td><td>Normal; Peak hour (heavy east-west flow); Uneven (busy side road at A); Incident (one lane blocked on A's west approach)</td></tr>
+  <tr><td>Backend and data</td><td>FastAPI + Pydantic REST API (reset, step, compare, incidents, agent messages); SQLite stores runs, incidents and every agent message</td></tr>
+  <tr><td>Dashboard</td><td>Next.js + TypeScript, Tailwind CSS, shadcn/ui and Recharts (Figure 3)</td></tr>
+  <tr><td>Testing</td><td>Pytest: 71 automated tests (Section 5.2)</td></tr>
+</table>
+
+<h3>4.1 Congestion analysis (Agent 2)</h3>
+<div class="formula">
+  score = 2 × queue + mean wait in queue (s) / 5 + 10 × incident &nbsp;→&nbsp; Low &lt; 10 ≤ Moderate &lt; 20 ≤ High &lt; 40 ≤ Severe<br>
+  predicted rate = arrivals in last 3 cycles / their total length &nbsp;·&nbsp;
+  need = queue + vehicles arriving on the link + predicted rate × cycle length<br>
+  required green = need / service rate (0.5 veh/s, or 0.25 with an incident) &nbsp;·&nbsp; phase demand = largest required green of its two approaches
+</div>
+<p>Agent 2 also projects how full the outgoing link will be after the green it feeds, using the downstream junction's
+current green share. A link at 80 % of its capacity or more is reported as a spill-back risk.</p>
+
+<h3>4.2 Planning and negotiation (Agents 3 and 2)</h3>
+<p>Agent 3 shares the green time in proportion to the two phase demands, then rounds and clamps the result to the limits
+(green 10–50 s, cycle 40–90 s). Agent 2 reviews each proposal with two rules: <b>(1)</b> a phase serving a Severe
+approach must get at least 20 s; <b>(2)</b> the phase that feeds the link must not give more green than the link can
+absorb. If both rules apply to the same phase, rule 2 wins, because vehicles sent into a full link would block the
+upstream junction as well. A rejection carries a constraint (e.g. <i>EW ≤ 10 s</i>); Agent 3 changes only that phase
+and keeps the other, unless the cycle limits force a change (in Figure 2, NS rose from 15 s to 26 s to reach the
+40 s minimum cycle). After two rejected rounds the current plan is kept. The same rules also exist as plain functions,
+and a test checks that the SPADE agents reach exactly the same plans as this reference.</p>
+
+<h3>4.3 Incident understanding with Gemini (Agent 1)</h3>
+<p>An operator can type a report such as <i>“A bus has stopped coming into the first junction from the west”</i>.
+Agent 1 sends it to Gemini (<code>gemini-3.5-flash-lite</code>) with a JSON schema generated from a Pydantic model, so
+the answer must contain the junction (A/B), approach, lanes blocked (1–3), severity and a short summary. The answer is
+validated again in Python; if Gemini is unreachable, times out (10 s, one retry) or returns an invalid answer, a
+keyword parser is used instead and the dashboard shows which method was used. The incident is then marked on the road,
+so the agents' next decisions take it into account. The API key is kept in a local <code>.env</code> file, never in
+the code. Gemini only reads the report; every signal decision is made by the agents' own rules.</p>
+
+<figure class="keep">
+  <div class="shot"><img src="../screenshots/dashboard_top.png" alt="Dashboard"></div>
+  <figcaption>Figure 3. Dashboard during a peak-hour adaptive run with an incident at junction B (read by Gemini). Queue colours follow Agent 2's congestion levels; the current plan of each junction is shown above it.</figcaption>
+</figure>
+<p>The dashboard also has an <b>Agent messages</b> tab that lists every FIPA-ACL conversation (as in Figure 2), an
+<b>Approaches</b> table with the scores, and a <b>Fixed vs adaptive</b> tab that runs both controllers side by side
+on the same traffic.</p>
+
+<h2>5. Results and Testing</h2>
+<h3>5.1 Fixed-time vs adaptive control</h3>
+<p>Each scenario was run for 30 simulated minutes with random seed 42, once with fixed 30 s / 30 s signals and once
+with the agents. Both runs see exactly the same arriving vehicles.</p>
+<figure class="keep">
+  <img src="fig_results.svg" alt="Average wait, fixed vs adaptive" style="width:84%;margin:0 auto">
+  <figcaption>Figure 4. Average wait per vehicle (lower is better).</figcaption>
+</figure>
+<table class="keep">
+  <thead><tr><th style="width:17%">Scenario</th><th class="n">Avg wait fixed / adaptive</th><th class="n">Max queue F / A</th><th class="n">Throughput F / A</th><th class="n">Waiting at end F / A</th><th class="n">Plans agreed</th><th class="n">Rejections</th></tr></thead>
+  <tr><td>Normal</td><td class="n">14.76 / 12.97 s</td><td class="n">31 / 29</td><td class="n">1376 / 1375</td><td class="n">10 / 9</td><td class="n">73</td><td class="n">0</td></tr>
+  <tr><td style="white-space:nowrap">Peak hour</td><td class="n">129.68 / 21.48 s</td><td class="n">329 / 60</td><td class="n">1222 / 1487</td><td class="n">319 / 52</td><td class="n">58</td><td class="n">15</td></tr>
+  <tr><td style="white-space:nowrap">Uneven side road</td><td class="n">37.64 / 17.50 s</td><td class="n">64 / 36</td><td class="n">1274 / 1307</td><td class="n">51 / 17</td><td class="n">67</td><td class="n">0</td></tr>
+  <tr><td>Incident</td><td class="n">84.51 / 40.90 s</td><td class="n">170 / 77</td><td class="n">1224 / 1322</td><td class="n">162 / 61</td><td class="n">65</td><td class="n">2</td></tr>
+</table>
+<p>Adaptive control cut the average wait in every scenario: by 12 % in normal traffic, where fixed timing is already
+reasonable, and by 52–83 % when traffic is uneven, peaked or blocked by an incident. In the peak-hour run the queue
+under fixed timing kept growing (319 vehicles still waiting after 30 minutes) while the agents kept it under control and
+moved 22 % more vehicles. The 15 rejections in that run are the spill-back rule at work: Agent 2 stopped Agent 3 from
+filling the short road between the junctions. Every negotiation ended in agreement; the safe default was never needed.</p>
+
+<h3>5.2 Testing</h3>
+<table class="keep">
+  <thead><tr><th style="width:26%">Test file</th><th class="n" style="width:9%">Tests</th><th>What is checked</th></tr></thead>
+  <tr><td><code>test_simulator.py</code></td><td class="n">18</td><td>Arrivals, discharge, phases and all-red, links and spill-back, incidents, plan limits, same seed gives the same run</td></tr>
+  <tr><td><code>test_agent_logic.py</code></td><td class="n">18</td><td>Congestion levels, moving-average prediction, timing limits, Severe and spill-back rules and their priority, at most 2 rounds</td></tr>
+  <tr><td><code>test_agents_spade.py</code></td><td class="n">9</td><td>Real SPADE agents: message protocol order, rejections in peak hour, same plans as the reference rules, adaptive beats fixed, incident handling, API runs</td></tr>
+  <tr><td><code>test_incidents.py</code></td><td class="n">19</td><td>Keyword parser; Gemini answers (mocked: valid, invalid, network error → fallback); incident API</td></tr>
+  <tr><td><code>test_api.py</code></td><td class="n">7</td><td>REST endpoints and input validation</td></tr>
+</table>
+<p>All <b>71 tests pass</b> (full output in Appendix B). The real Gemini call was also checked with sample reports, including two that
+the keyword parser cannot read (“first junction”, “eastbound traffic at the second junction”); Gemini placed both
+correctly.</p>
+
+<h2>6. Conclusion</h2>
+<p>The system meets the project brief: three SPADE agents cooperate through FIPA-ACL messages and negotiation to monitor
+two interconnected intersections, analyse congestion and adjust the signal timings every cycle, and they reduce the
+average wait by up to 83 % compared with fixed timing. <b>Limitations:</b> the road model is simplified (no turning
+movements, one lane per approach, fixed link travel time); an incident halves the discharge rate whatever its severity;
+the agents decide once per cycle using rules rather than learning; and all agents run on one computer. <b>Future
+work:</b> turning traffic and more junctions with one agent group per junction, severity-dependent incident effects,
+learning the timing rules from data (e.g. reinforcement learning), and real detector or camera counts.</p>
+
+<!-- ================= APPENDIX ================= -->
+<div class="appendix">
+<h2>Appendix A. How to Run the System</h2>
+<p>Requirements: Windows 10/11, Python 3.13, Node.js 24, Google Chrome or Edge. A Gemini API key is optional (without
+it the keyword parser is used).</p>
+<pre>backend\   python -m venv .venv ;  . .\dev.ps1 ;  pip install -r requirements.txt
+           copy .env.example .env   (then put GEMINI_API_KEY=... in .env)
+frontend\  npm install
+project\   .\start.ps1        -> opens the API (http://localhost:8000/docs) and the dashboard (http://localhost:3000)
+
+Other commands (backend folder, after . .\dev.ps1):
+  pytest                               run the 71 tests
+  python scripts\run_evaluation.py     fixed vs adaptive for all scenarios -> results\evaluation.md
+  python scripts\check_gemini.py       check Gemini with sample incident reports</pre>
+
+<h2>Appendix B. Test Report</h2>
+<p>Output of <code>pytest -v</code> in the backend folder:</p>
+<pre class="small">{{PYTEST_OUTPUT}}</pre>
+
+<h2>Appendix C. Source Code</h2>
+<p>The full source code is attached as a separate file, <b>Appendix_C_Source_Code.pdf</b>, and in the submitted
+project folder. Main files:</p>
+<table>
+  <thead><tr><th style="width:42%">File</th><th>Purpose</th></tr></thead>
+  <tr><td><code>backend/app/agents/monitoring_agent.py</code></td><td>Agent 1: perception, incident reading, plan application</td></tr>
+  <tr><td><code>backend/app/agents/congestion_agent.py</code></td><td>Agent 2: analysis and proposal review</td></tr>
+  <tr><td><code>backend/app/agents/signal_agent.py</code></td><td>Agent 3: proposals, revision, plan request</td></tr>
+  <tr><td><code>backend/app/agents/logic.py</code></td><td>Congestion, prediction, green split and negotiation rules</td></tr>
+  <tr><td><code>backend/app/agents/incident_analysis.py</code></td><td>Gemini incident parsing with Pydantic validation and keyword fallback</td></tr>
+  <tr><td><code>backend/app/agents/platform.py</code>, <code>base.py</code></td><td>SPADE platform start-up, XMPP server, FIPA-ACL message helper</td></tr>
+  <tr><td><code>backend/app/simulation/</code></td><td>Traffic simulator and scenarios</td></tr>
+  <tr><td><code>backend/app/main.py</code>, <code>db.py</code>, <code>config.py</code></td><td>REST API, SQLite storage, parameters</td></tr>
+  <tr><td><code>backend/tests/</code></td><td>Pytest test suite</td></tr>
+  <tr><td><code>frontend/app/page.tsx</code>, <code>frontend/components/dashboard/</code>, <code>frontend/lib/</code></td><td>Dashboard, road map, charts, incident panel, message log, API client</td></tr>
+</table>
+</div>
+
+</body>
+</html>

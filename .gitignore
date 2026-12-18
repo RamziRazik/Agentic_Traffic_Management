@@ -1,0 +1,42 @@
+# Planning documents (not part of the submission)
+traffic_management_project_plan_v4.pdf
+docs/plan_src/
+
+# Secrets
+.env
+!.env.example
+
+# Local tools, temp files and caches
+.tmp/
+.cache/
+.tools/
+.backup/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/.pytest_tmp/
+
+# Generated at run time
+backend/.pyjabber/
+backend/logs/
+backend/data/*.db
+backend/data/*.db-shm
+backend/data/*.db-wal
+backend/data/backup/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

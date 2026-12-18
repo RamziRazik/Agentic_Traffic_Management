@@ -1,6 +1,3 @@
-# Dot-source this in a PowerShell terminal before working on the backend:
-#   . .\dev.ps1
-# It keeps temp files, pip cache and XMPP certificates inside the project (the C: drive is full).
 
 $Backend = $PSScriptRoot
 $Project = Split-Path $Backend -Parent

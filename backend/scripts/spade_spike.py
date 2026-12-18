@@ -1,7 +1,7 @@
 """SPADE spike: two agents negotiate once over the embedded XMPP server.
 
 Signal agent sends a FIPA "propose"; Congestion agent replies "accept-proposal".
-Run:  .venv\\Scripts\\python.exe spike\\spade_spike.py   (from the backend folder)
+Run:  .venv\\Scripts\\python.exe scripts\\spade_spike.py   (from the backend folder)
 """
 import asyncio
 import json

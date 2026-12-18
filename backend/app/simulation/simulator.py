@@ -1,11 +1,4 @@
-"""Time-step traffic simulator for two interconnected intersections (A and B).
 
-One call to ``step()`` advances one second:
-  1. vehicles arrive (seeded random arrivals, plus vehicles reaching the end of a link),
-  2. green approaches discharge vehicles (eastbound A -> link -> B, westbound B -> link -> A),
-  3. each signal advances; when a cycle ends, the pending signal plan is applied and the
-     ``on_cycle_end`` hook is called (the agents will use this hook in adaptive mode).
-"""
 from __future__ import annotations
 
 import random

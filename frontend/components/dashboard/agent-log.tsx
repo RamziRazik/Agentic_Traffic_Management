@@ -35,16 +35,16 @@ function describe(m: AgentMessage): string {
     }
     case "TIMING_PROPOSAL":
     case "SIGNAL_PLAN":
-      return `NS ${num(c.NS)} s / EW ${num(c.EW)} s (cycle ${num(c.cycle) || num(c.NS) + num(c.EW) + 4} s)${c.reason ? ` — ${String(c.reason)}` : ""}`;
+      return `NS ${num(c.NS)} s / EW ${num(c.EW)} s (cycle ${num(c.cycle) || num(c.NS) + num(c.EW) + 4} s)${c.reason ? ` - ${String(c.reason)}` : ""}`;
     case "ACCEPT":
-      return `Accepted — ${String(c.reason ?? "")}`;
+      return `Accepted - ${String(c.reason ?? "")}`;
     case "REJECT": {
       const k = c.constraint as Content | null;
       const rule = k ? ` (${String(k.phase)} ${k.min != null ? `≥ ${num(k.min)}` : `≤ ${num(k.max)}`} s)` : "";
-      return `Rejected${rule} — ${String(c.reason ?? "")}`;
+      return `Rejected${rule} - ${String(c.reason ?? "")}`;
     }
     case "PLAN_APPLIED":
-      return c.applied === false ? `Not applied — ${String(c.reason ?? "")}` : `Applied NS ${num(c.NS)} s / EW ${num(c.EW)} s`;
+      return c.applied === false ? `Not applied - ${String(c.reason ?? "")}` : `Applied NS ${num(c.NS)} s / EW ${num(c.EW)} s`;
     default:
       return JSON.stringify(c).slice(0, 140);
   }

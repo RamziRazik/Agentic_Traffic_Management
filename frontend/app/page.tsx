@@ -210,7 +210,6 @@ export default function Dashboard() {
           <Card>
             <CardHeader>
               <CardTitle>Road network</CardTitle>
-              <CardDescription>Queue bars are coloured by Agent 2&apos;s congestion level; hover an approach for details.</CardDescription>
               <CardAction className="text-muted-foreground flex items-center gap-3 text-[11px]">
                 {(["Low", "Moderate", "High", "Severe"] as const).map((l) => (
                   <span key={l} className="flex items-center gap-1">
@@ -363,7 +362,7 @@ function ApproachTable({ state }: { state: SimState }) {
                     <span className="inline-block size-2.5 rounded-sm" style={{ background: LEVEL_COLOR[level] }} />{level}
                   </span>
                 </TableCell>
-                <TableCell>{ap.incident ? "Lane blocked" : "—"}</TableCell>
+                <TableCell>{ap.incident ? "Lane blocked" : "-"}</TableCell>
               </TableRow>
             );
           }),

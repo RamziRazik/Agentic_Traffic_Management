@@ -1,6 +1,3 @@
-# Planning documents (not part of the submission)
-traffic_management_project_plan_v4.pdf
-docs/plan_src/
 
 # Secrets
 .env
@@ -36,7 +33,6 @@ npm-debug.log*
 
 # Local helpers and generated notes
 Open_Database.bat
-frontend/AGENTS.md
 
 # OS / editor
 Thumbs.db

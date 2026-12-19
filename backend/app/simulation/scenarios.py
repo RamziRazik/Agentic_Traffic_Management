@@ -1,20 +1,3 @@
-"""Traffic scenarios: arrival rates (vehicles per second) on the external approaches.
-
-Network layout (west to east):
-
-        A.N           B.N
-         |             |
-  A.W -> A  ==link==>  B <- B.E
-         |  <==link==  |
-        A.S           B.S
-
-Vehicles go straight through. Eastbound traffic leaving A (from A.W) drives the link
-to B and joins B.W; westbound traffic leaving B (from B.E) joins A.E. So A.E and B.W
-have no external arrivals: they are fed only by the other intersection.
-
-Fixed-time capacity of one approach = 30 s green / 64 s cycle x 0.5 veh/s ~ 0.23 veh/s,
-so a rate above ~0.23 builds a queue under fixed timing.
-"""
 
 SCENARIOS: dict[str, dict] = {
     "normal": {

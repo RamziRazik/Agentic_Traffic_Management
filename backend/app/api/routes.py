@@ -1,4 +1,4 @@
-"""REST endpoints used by the dashboard. Each one hands the work to the runtime."""
+"""REST endpoints used by the dashboard. Each one hands the work to the runtime"""
 from __future__ import annotations
 
 import json

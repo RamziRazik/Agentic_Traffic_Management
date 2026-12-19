@@ -13,8 +13,8 @@ from app.agents.base import TrafficAgent, content, template
 class CongestionAgent(TrafficAgent):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.history: dict[tuple[str, str], deque] = {}   # beliefs: arrivals of the last cycles
-        self.reports: dict[str, dict] = {}                # conversation id -> latest report
+        self.history: dict[tuple[str, str], deque] = {}   
+        self.reports: dict[str, dict] = {}                
 
     def reset_beliefs(self) -> None:
         self.history.clear()

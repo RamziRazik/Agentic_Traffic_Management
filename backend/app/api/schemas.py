@@ -1,4 +1,4 @@
-"""Request bodies of the REST API (validated by Pydantic)."""
+"""Request bodies of the REST API (validated by Pydantic)"""
 from __future__ import annotations
 
 from typing import Literal

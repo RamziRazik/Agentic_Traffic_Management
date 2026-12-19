@@ -13,9 +13,9 @@ from app import BACKEND_DIR
 
 load_dotenv(BACKEND_DIR / ".env")
 
-DEFAULT_MODEL = "gemini-3.5-flash-lite"   # fastest model that read all test reports correctly (16 Dec 2026)
-TIMEOUT_MS = 10_000    # per attempt; the Gemini API refuses deadlines under 10 s
-ATTEMPTS = 2           # one retry: Gemini sometimes answers with a temporary server error (5xx)
+DEFAULT_MODEL = "gemini-3.5-flash-lite"   
+TIMEOUT_MS = 10_000    
+ATTEMPTS = 2          
 
 Approach = Literal["N", "S", "E", "W"]
 Severity = Literal["Low", "Medium", "High"]
@@ -61,7 +61,7 @@ Return JSON only:
 Report: """
 
 
-# ------------------------------------------------------------------ fallback parser
+# fallback parser
 DIRECTIONS = {"north": "N", "south": "S", "east": "E", "west": "W"}
 OPPOSITE = {"N": "S", "S": "N", "E": "W", "W": "E"}
 WORD_NUMBERS = {"one": 1, "single": 1, "two": 2, "both": 2, "three": 3, "all": 3}
@@ -108,7 +108,7 @@ def fallback_parse(text: str) -> Incident:
                     severity=severity, summary=summary[:120])
 
 
-# ------------------------------------------------------------------ Gemini
+# Gemini
 def gemini_parse(text: str, api_key: str, model: str) -> Incident:
     """Asks Gemini for the incident as JSON and validates it. Raises on any problem."""
     from google import genai
@@ -132,7 +132,6 @@ def gemini_parse(text: str, api_key: str, model: str) -> Incident:
 
 
 def analyse(text: str) -> dict:
-    """Returns {"incident": Incident, "source": "gemini" | "fallback", "note": str}."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     model = os.environ.get("GEMINI_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
     if api_key:

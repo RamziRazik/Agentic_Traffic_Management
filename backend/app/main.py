@@ -1,7 +1,3 @@
-"""FastAPI application: opens the database, starts the default run and serves the API routes.
-
-Start with:  uvicorn app.main:app --port 8000
-"""
 from __future__ import annotations
 
 from contextlib import asynccontextmanager

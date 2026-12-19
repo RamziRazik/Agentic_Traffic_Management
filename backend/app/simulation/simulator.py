@@ -11,7 +11,7 @@ from app.simulation.scenarios import SCENARIOS
 INTERSECTIONS = ("A", "B")
 APPROACHES = ("N", "S", "E", "W")
 PHASE_OF = {"N": "NS", "S": "NS", "E": "EW", "W": "EW"}
-# Where a vehicle discharged from an approach goes: (intersection, approach) it joins, or None (leaves).
+
 ROUTES = {("A", "W"): ("B", "W"), ("B", "E"): ("A", "E")}
 
 
@@ -103,7 +103,7 @@ class Simulator:
         for key in SCENARIOS[scenario]["incidents"]:
             self.set_incident(*key, active=True)
 
-    # ----- control (used by the API and, later, by the agents) -----
+    # control (used by the API and, later, by the agents) 
     def set_plan(self, intersection: str, ns_green: int, ew_green: int) -> None:
         """Set a new signal plan. Set at the very start of a cycle (when the agents decide), it
         applies to that cycle; set in the middle of a cycle, it waits for the next one."""
@@ -129,7 +129,7 @@ class Simulator:
         link = self.links[source]
         return len(link.in_transit) + len(self.approaches[link.target].queue)
 
-    # ----- simulation -----
+    #  simulation 
     def step(self) -> None:
         now = self.tick
         self._arrivals(now)
@@ -184,7 +184,7 @@ class Simulator:
                 else:
                     self.exited += 1
 
-    # ----- reporting -----
+    #  reporting 
     def cycle_stats(self, intersection: str) -> dict:
         now = self.tick
         return {

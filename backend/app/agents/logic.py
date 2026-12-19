@@ -1,10 +1,3 @@
-"""Decision rules used by the agents. Pure functions, so every decision can be tested and explained.
-
-- Agent 1 (Monitoring):  observe()        -> TRAFFIC_STATE content
-- Agent 2 (Congestion):  assess()         -> CONGESTION_REPORT content
-                         review()         -> accept-proposal / reject-proposal
-- Agent 3 (Signal):      propose(), revise() -> TIMING_PROPOSAL content
-"""
 from __future__ import annotations
 
 from collections import deque
@@ -24,7 +17,7 @@ def service_rate(incident: bool) -> float:
     return config.DISCHARGE_RATE * (config.INCIDENT_FACTOR if incident else 1.0)
 
 
-# ---------------------------------------------------------------- Agent 1: perceive
+# Agent 1: perceive
 def observe(sim: Simulator, cycle_stats: dict) -> dict:
     """Sensor reading for one intersection at the end of its cycle, plus what the link sensors see."""
     inter = cycle_stats["intersection"]
@@ -55,7 +48,7 @@ def observe(sim: Simulator, cycle_stats: dict) -> dict:
     return state
 
 
-# ---------------------------------------------------------------- Agent 2: reason + predict
+# Agent 2: reason + predict
 def congestion_score(queue: int, waiting_time: float, incident: bool) -> float:
     return round(queue * 2 + waiting_time / 5 + (10 if incident else 0), 1)
 
@@ -68,10 +61,7 @@ def congestion_level(score: float) -> str:
 
 
 def assess(state: dict, history: dict[tuple[str, str], deque]) -> dict:
-    """Scores every approach, predicts next-cycle demand and checks the outgoing link.
-
-    ``history`` is Agent 2's memory: per approach, (arrivals, cycle length) of the last cycles.
-    """
+    
     inter = state["intersection"]
     cycle = state["cycle_length"]
     approaches = {}
@@ -133,12 +123,7 @@ def link_green_limit(link: dict) -> int:
 
 
 def review(report: dict, proposal: dict) -> dict:
-    """Agent 2 checks Agent 3's proposal. Returns {"accept": bool, "reason": str, "constraint": dict|None}.
-
-    Rule 1: a Severe approach must get at least SEVERE_MIN_GREEN.
-    Rule 2: the phase feeding the link must not overflow it (spill-back).
-    When both apply to the same phase, Rule 2 wins: sending vehicles into a full link
-    would block the upstream junction as well.
+    """Agent 2 checks Agent 3's proposal. 
     """
     link = report["outgoing_link"]
     limit = link_green_limit(link) if link else None
@@ -161,7 +146,7 @@ def review(report: dict, proposal: dict) -> dict:
     return {"accept": True, "constraint": None, "reason": "; ".join(notes)}
 
 
-# ---------------------------------------------------------------- Agent 3: decide
+# Agent 3: decide
 def _fit(ns: float, ew: float, keep: str | None = None) -> tuple[int, int]:
     """Rounds and clamps green times into the min/max green and cycle limits.
     ``keep`` names a phase whose time must not change (only the other phase is adjusted)."""
@@ -193,8 +178,7 @@ def propose(report: dict) -> dict:
 
 
 def negotiate(report: dict) -> tuple[dict, list[dict]]:
-    """The whole Agent 3 / Agent 2 negotiation in one function (same rules and rounds as the
-    SPADE agents). Used by tests to check the agents, and to explain a decision step by step."""
+    """The whole Agent 3 / Agent 2 negotiation in one function """
     trail = []
     proposal = propose(report)
     for round_no in range(1, config.MAX_NEGOTIATION_ROUNDS + 1):

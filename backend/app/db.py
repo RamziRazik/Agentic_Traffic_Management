@@ -1,4 +1,3 @@
-"""SQLite storage: simulation runs, incidents and the agent message log (Plan v4, Section 3)."""
 from __future__ import annotations
 
 import json

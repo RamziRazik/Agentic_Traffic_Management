@@ -17,7 +17,7 @@ MAX_GREEN = 50
 MIN_CYCLE = 40
 MAX_CYCLE = 90
 
-# Agent rules (Plan v4, Section 5)
+# Agent rules 
 CONGESTION_LEVELS = ((10, "Low"), (20, "Moderate"), (40, "High"))   # score below limit -> level; else Severe
 HISTORY_CYCLES = 3              # moving-average window for demand prediction
 SEVERE_MIN_GREEN = 20           # a Severe approach must get at least this much green

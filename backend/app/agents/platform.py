@@ -38,7 +38,7 @@ class AgentPlatform:
         self._server: subprocess.Popen | None = None
         self._server_log = None
 
-    # ----- lifecycle -----
+    # lifecycle 
     def start(self, timeout: float = 60) -> "AgentPlatform":
         self._ensure_xmpp_server(timeout)
         self._thread = threading.Thread(target=self._thread_main, name="spade-platform", daemon=True)
@@ -115,7 +115,7 @@ class AgentPlatform:
             self._thread.join(timeout=15)
         self._stop_xmpp_server()
 
-    # ----- used by the agents -----
+    # used by the agents 
     def record(self, sender: str, receiver: str, performative: str, message_type: str,
                conversation_id: str, body: dict) -> None:
         with self._lock:
@@ -127,7 +127,7 @@ class AgentPlatform:
                 "conversation_id": conversation_id, "content": body,
             })
 
-    # ----- used by the API and scripts -----
+    # used by the API and scripts 
     def run_adaptive(self, sim: Simulator, ticks: int) -> None:
         """Advance ``sim`` by ``ticks`` seconds with the agents deciding every cycle."""
         future = asyncio.run_coroutine_threadsafe(self._run(sim, ticks), self.loop)

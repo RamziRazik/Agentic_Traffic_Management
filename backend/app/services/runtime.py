@@ -1,4 +1,3 @@
-"""The live simulation run that the dashboard controls, and the fixed vs adaptive comparison."""
 from __future__ import annotations
 
 import threading
@@ -73,11 +72,8 @@ class Runtime:
             return remaining
 
     def compare(self, req: CompareRequest) -> dict:
-        """Runs the same traffic (scenario + seed) with fixed timing and with the agents, side by side.
 
-        Separate simulators are used, so the live run is not changed; the agents' demand history
-        is cleared before and after, and their comparison messages are not added to the live log.
-        """
+        
         with self.lock:
             platform = self.agents()
             fixed = Simulator(req.scenario, req.seed, "fixed")

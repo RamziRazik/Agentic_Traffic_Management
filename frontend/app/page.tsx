@@ -20,7 +20,7 @@ import { IncidentPanel } from "@/components/dashboard/incident-panel";
 import { ComparePanel } from "@/components/dashboard/compare-panel";
 import { LiveChart, type LivePoint } from "@/components/dashboard/charts";
 
-const SPEEDS = [5, 15, 30] as const; // simulated seconds per update (2 updates a second)
+const SPEEDS = [5, 15, 30] as const; 
 const MAX_POINTS = 400;
 
 function Stat({ label, value, hint }: { label: string; value: string | number; hint?: string }) {
@@ -60,7 +60,6 @@ export default function Dashboard() {
     const fresh = await api.messages(lastMsgId.current);
     if (fresh.length) {
       lastMsgId.current = Math.max(lastMsgId.current, fresh[fresh.length - 1].id);
-      // two overlapping loads (e.g. React dev mode runs effects twice) must not add a message twice
       setMessages((prev) => {
         const seen = new Set(prev.map((m) => m.id));
         return [...prev, ...fresh.filter((m) => !seen.has(m.id))].slice(-1500);

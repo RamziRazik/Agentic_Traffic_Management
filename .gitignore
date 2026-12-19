@@ -16,8 +16,7 @@ docs/plan_src/
 .venv/
 __pycache__/
 *.pyc
-.pytest_cache/
-backend/.pytest_tmp/
+
 
 # Generated at run time
 backend/.pyjabber/
